@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="EcoTrack.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:EcoTrack.Views"
+    Shell.FlyoutBehavior="Disabled">
+
+    <!-- Login Flow -->
+    <ShellContent
+        Route="LoginPage"
+        Shell.NavBarIsVisible="False"
+        ContentTemplate="{DataTemplate local:LoginPage}" />
+
+    <!-- Main App with Tabs -->
+    <TabBar Route="MainPage">
+        <ShellContent
+            Title="Accueil"
+            Icon="home.png"
+            Route="DashboardPage"
+            ContentTemplate="{DataTemplate local:DashboardPage}" />
+
+        <ShellContent
+            Title="Activités"
+            Icon="activity.png"
+            Route="ActivitiesPage"
+            ContentTemplate="{DataTemplate local:DashboardPage}" />
+
+        <ShellContent
+            Title="Badges"
+            Icon="badge.png"
+            Route="BadgesPage"
+            ContentTemplate="{DataTemplate local:BadgesPage}" />
+
+        <ShellContent
+            Title="Profil"
+            Icon="profile.png"
+            Route="ProfilePage"
+            ContentTemplate="{DataTemplate local:DashboardPage}" />
+    </TabBar>
+
+</Shell>

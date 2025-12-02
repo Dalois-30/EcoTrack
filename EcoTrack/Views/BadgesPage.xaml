@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:EcoTrack.ViewModels"
+             x:Class="EcoTrack.Views.BadgesPage"
+             x:DataType="viewmodels:BadgesViewModel"
+             Title="Mes Badges">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="20">
+
+            <!-- Header Stats -->
+            <Frame BackgroundColor="#2E7D32" CornerRadius="15" Padding="20" HasShadow="True">
+                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="{Binding UnlockedCount}"
+                               FontSize="36"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Débloqués"
+                               FontSize="14"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <BoxView WidthRequest="2" BackgroundColor="White" Opacity="0.5"/>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="{Binding TotalBadges}"
+                               FontSize="36"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Total"
+                               FontSize="14"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Unlocked Badges -->
+            <Label Text="Badges débloqués"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#333"/>
+
+            <CollectionView ItemsSource="{Binding UnlockedBadges}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White" CornerRadius="15" Padding="15" Margin="0,5" HasShadow="True">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Icon}"
+                                       FontSize="48"
+                                       VerticalOptions="Center"/>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#333"/>
+                                    <Label Text="{Binding Description}"
+                                           FontSize="14"
+                                           TextColor="#666"
+                                           LineBreakMode="WordWrap"/>
+                                    <Label Text="{Binding UnlockedDate, StringFormat='Débloqué le {0}'}"
+                                           FontSize="12"
+                                           TextColor="#999"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2" Spacing="2">
+                                    <Label Text="{Binding XpReward, StringFormat='+{0}'}"
+                                           FontSize="20"
+                                           FontAttributes="Bold"
+                                           TextColor="#2E7D32"
+                                           HorizontalOptions="End"/>
+                                    <Label Text="XP"
+                                           FontSize="12"
+                                           TextColor="#2E7D32"
+                                           HorizontalOptions="End"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Locked Badges -->
+            <Label Text="Badges verrouillés"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,20,0,0"/>
+
+            <CollectionView ItemsSource="{Binding LockedBadges}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#F5F5F5" CornerRadius="15" Padding="15" Margin="0,5" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                                <Label Grid.Column="0"
+                                       Text="🔒"
+                                       FontSize="48"
+                                       Opacity="0.3"
+                                       VerticalOptions="Center"/>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#999"/>
+                                    <Label Text="{Binding Description}"
+                                           FontSize="14"
+                                           TextColor="#BBB"
+                                           LineBreakMode="WordWrap"/>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2"
+                                       Text="{Binding XpReward, StringFormat='+{0} XP'}"
+                                       FontSize="14"
+                                       TextColor="#999"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}"
+                             Color="#2E7D32"
+                             HeightRequest="50"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:EcoTrack.ViewModels"
+             x:Class="EcoTrack.Views.AddActivityPage"
+             x:DataType="viewmodels:AddActivityViewModel"
+             Title="Ajouter une activité"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Category Selection -->
+            <Label Text="Catégorie"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333"/>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="White" CornerRadius="15" Padding="15" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SetCategoryCommand}" CommandParameter="Transport"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="🚗" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Transport" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="White" CornerRadius="15" Padding="15" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SetCategoryCommand}" CommandParameter="Alimentation"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="🍽️" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Alimentation" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="White" CornerRadius="15" Padding="15" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SetCategoryCommand}" CommandParameter="Energie"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="⚡" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Énergie" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="White" CornerRadius="15" Padding="15" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SetCategoryCommand}" CommandParameter="Dechets"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="♻️" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Déchets" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Type Selection -->
+            <Label Text="Type"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,20,0,0"/>
+
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="15,10"
+                    StrokeShape="RoundRectangle 10">
+                <Picker ItemsSource="{Binding AvailableTypes}"
+                        SelectedIndexChanged="OnTypeSelected"
+                        TextColor="#333"
+                        FontSize="16"/>
+            </Border>
+
+            <!-- Value Input -->
+            <Label Text="{Binding UnitLabel, StringFormat='Valeur ({0})'}"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,20,0,0"/>
+
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="15,10"
+                    StrokeShape="RoundRectangle 10">
+                <Entry Placeholder="Entrez la valeur"
+                       Text="{Binding Value}"
+                       Keyboard="Numeric"
+                       TextColor="#333"
+                       FontSize="16"/>
+            </Border>
+
+            <!-- Notes (Optional) -->
+            <Label Text="Notes (optionnel)"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,20,0,0"/>
+
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="15,10"
+                    StrokeShape="RoundRectangle 10">
+                <Editor Placeholder="Ajoutez des notes..."
+                        Text="{Binding Notes}"
+                        TextColor="#333"
+                        FontSize="16"
+                        HeightRequest="100"/>
+            </Border>
+
+            <!-- Success Message -->
+            <Label Text="{Binding SuccessMessage}"
+                   TextColor="#2E7D32"
+                   FontAttributes="Bold"
+                   IsVisible="{Binding SuccessMessage, Converter={StaticResource StringNotEmptyConverter}}"
+                   FontSize="16"
+                   HorizontalOptions="Center"/>
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,30,0,0">
+                <Button Grid.Column="0"
+                        Text="Annuler"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="#E0E0E0"
+                        TextColor="#333"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="10"/>
+
+                <Button Grid.Column="1"
+                        Text="Enregistrer"
+                        Command="{Binding SaveActivityCommand}"
+                        BackgroundColor="#2E7D32"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="10"
+                        IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"/>
+            </Grid>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}"
+                             Color="#2E7D32"
+                             HeightRequest="40"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

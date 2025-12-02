@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:EcoTrack.ViewModels"
+             x:Class="EcoTrack.Views.DashboardPage"
+             x:DataType="viewmodels:DashboardViewModel"
+             Title="Tableau de bord">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <!-- Header -->
+            <Frame BackgroundColor="#2E7D32" CornerRadius="15" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding UserName, StringFormat='Bonjour {0} !'}"
+                           TextColor="White"
+                           FontSize="24"
+                           FontAttributes="Bold"/>
+                    
+                    <HorizontalStackLayout Spacing="15">
+                        <Label Text="{Binding UserLevel, StringFormat='Niveau {0}'}"
+                               TextColor="White"
+                               FontSize="16"/>
+                        <Label Text="{Binding ExperiencePoints, StringFormat='{0} XP'}"
+                               TextColor="White"
+                               FontSize="16"/>
+                        <Label Text="{Binding CurrentStreak, StringFormat='🔥 {0} jours'}"
+                               TextColor="White"
+                               FontSize="16"/>
+                    </HorizontalStackLayout>
+
+                    <!-- XP Progress Bar -->
+                    <ProgressBar Progress="{Binding ExperiencePoints}"
+                                ProgressColor="White"
+                                HeightRequest="8"
+                                Margin="0,5,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Daily Carbon Footprint -->
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Empreinte du jour"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#333"/>
+                    
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="{Binding DailyCarbonFootprint, StringFormat='{0:F2}'}"
+                               FontSize="48"
+                               FontAttributes="Bold"
+                               TextColor="{Binding DailyGoalColor}"
+                               VerticalOptions="Center"/>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="kg CO2"
+                                   FontSize="16"
+                                   TextColor="#666"/>
+                            <Label Text="{Binding DailyGoal, StringFormat='/ {0:F1} objectif'}"
+                                   FontSize="12"
+                                   TextColor="#999"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <ProgressBar Progress="{Binding DailyCarbonFootprint}"
+                                Maximum="{Binding DailyGoal}"
+                                ProgressColor="{Binding DailyGoalColor}"
+                                HeightRequest="10"/>
+
+                    <Label Text="{Binding TodayActivitiesCount, StringFormat='{0} activités enregistrées'}"
+                           FontSize="14"
+                           TextColor="#666"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Statistics Cards -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Frame Grid.Column="0" BackgroundColor="White" CornerRadius="15" Padding="15" HasShadow="True">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="📊"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Moyenne"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding WeeklyAverage, StringFormat='{0:F1} kg'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#333"
+                               HorizontalOptions="Center"/>
+                        <Label Text="par semaine"
+                               FontSize="10"
+                               TextColor="#999"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" BackgroundColor="White" CornerRadius="15" Padding="15" HasShadow="True">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="📈"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Total mensuel"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding MonthlyTotal, StringFormat='{0:F0} kg'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#333"
+                               HorizontalOptions="Center"/>
+                        <Label Text="ce mois"
+                               FontSize="10"
+                               TextColor="#999"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Equivalence -->
+            <Frame BackgroundColor="#E8F5E9" CornerRadius="15" Padding="15" HasShadow="False">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="🌳"
+                           FontSize="32"
+                           VerticalOptions="Center"/>
+                    <Label Text="{Binding EquivalenceText}"
+                           FontSize="14"
+                           TextColor="#2E7D32"
+                           VerticalOptions="Center"
+                           LineBreakMode="WordWrap"
+                           HorizontalOptions="FillAndExpand"/>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Recent Activities -->
+            <Label Text="Activités récentes"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,10,0,0"/>
+
+            <CollectionView ItemsSource="{Binding RecentActivities}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White" CornerRadius="10" Padding="15" Margin="0,5" HasShadow="True">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Icon}"
+                                       FontSize="32"
+                                       VerticalOptions="Center"/>
+                                
+                                <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                    <Label Text="{Binding Title}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#333"/>
+                                    <Label Text="{Binding Value}"
+                                           FontSize="14"
+                                           TextColor="#666"/>
+                                    <Label Text="{Binding Time}"
+                                           FontSize="12"
+                                           TextColor="#999"/>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2"
+                                       Text="{Binding CarbonFootprint}"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF5722"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Add Activity Button -->
+            <Button Text="+ Ajouter une activité"
+                    Command="{Binding NavigateToAddActivityCommand}"
+                    BackgroundColor="#2E7D32"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="55"
+                    CornerRadius="15"
+                    Margin="0,20,0,0"/>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}"
+                             Color="#2E7D32"
+                             HeightRequest="50"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
